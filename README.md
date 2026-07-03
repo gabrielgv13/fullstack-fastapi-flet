@@ -10,19 +10,24 @@ Educational full-stack project using:
 
 ```text
 .
-├── connector/
-│   ├── auth_login.py      # FastAPI endpoints
-│   └── conn_db.py         # SQLite connection helper
-├── data/
-│   ├── create/
-│   │   └── create_users_db.py
-│   └── insert/
+├── src/
+│   └── app/
+│       ├── api/
+│       │   └── routes/
+│       │       └── auth_login.py
+│       ├── core/
+│       │   └── db/
+│       │       └── conn_db.py
+│       └── ui/
+│           └── login.py
+├── scripts/
+│   └── db/
+│       ├── create_users_db.py
 │       └── insert_user.py
 ├── docs/
 │   ├── auth-db-design.md
-│   └── implementation-plan.md
-├── views/
-│   └── login.py           # Flet UI
+│   ├── implementation-plan.md
+│   └── code-function-reference.md
 ├── requirements.txt
 └── README.md
 ```
@@ -43,8 +48,8 @@ pip install -r requirements.txt
 2. Create the SQLite database and seed default data:
 
 ```bash
-python data/create/create_users_db.py
-python data/insert/insert_user.py
+python scripts/db/create_users_db.py
+python scripts/db/insert_user.py
 ```
 
 ## Run
@@ -52,13 +57,13 @@ python data/insert/insert_user.py
 Start the backend (terminal 1):
 
 ```bash
-python -m uvicorn connector.auth_login:app --host 0.0.0.0 --port 8000
+python -m fastapi_cli run src/app/api/routes/auth_login.py --host 0.0.0.0 --port 8000
 ```
 
 Start the frontend (terminal 2):
 
 ```bash
-python views/login.py
+flet run src/app/ui/login.py
 ```
 
 Current ports:

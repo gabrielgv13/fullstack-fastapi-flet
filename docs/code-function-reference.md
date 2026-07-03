@@ -1,0 +1,95 @@
+# Code Function Reference
+
+This document describes the main functions, the logic they apply, and the specific library features used.
+
+## API Layer
+
+### File: src/app/api/routes/auth_login.py
+
+#### app = FastAPI(title="Authentication API")
+- Responsibility: creates the API application object and route registry.
+- Library feature: FastAPI app instance registers decorators like app.get and app.post.
+
+#### get_user_by_email(user_email: str)
+- Responsibility: fetch a user by email and return a JSON-safe dictionary.
+- Applied logic:
+  - Get DB connection from shared helper.
+  - Execute SELECT query with email filter.
+  - Return 404 if no user exists.
+  - Serialize sqlite row to dict.
+- Library specifics:
+  - app.get maps function to GET /users/{user_email}.
+  - HTTPException returns structured error responses.
+  - status.HTTP_404_NOT_FOUND provides explicit status semantics.
+
+#### login(email: str, password: str)
+- Responsibility: authenticate by email and password.
+- Applied logic:
+  - Query user record by email.
+  - Validate password in app layer.
+  - Return 401 when credentials are invalid.
+  - Remove senha field from successful response.
+- Library specifics:
+  - app.post maps function to POST /login.
+  - status.HTTP_401_UNAUTHORIZED standardizes auth failure responses.
+
+## Database Core
+
+### File: src/app/core/db/conn_db.py
+
+#### get_db()
+- Responsibility: provide configured SQLite connection.
+- Applied logic:
+  - Connect to users.db.
+  - Configure row_factory as sqlite3.Row for key-based access.
+- Library specifics:
+  - sqlite3.connect opens a file-backed DB connection.
+  - sqlite3.Row supports dictionary-like column reads.
+
+## UI Layer
+
+### File: src/app/ui/login.py
+
+#### main(page: ft.Page)
+- Responsibility: build and render login screen.
+- Applied logic:
+  - Set page title.
+  - Build layout with Container, Row, and Column.
+  - Capture email and password inputs.
+  - On submit, print values to stdout.
+- Library specifics:
+  - Flet controls compose UI declaratively.
+  - ElevatedButton on_click uses Flet event callback model.
+
+#### ft.app(target=main, port=8550)
+- Responsibility: start Flet app and bind UI entry point.
+- Library specifics:
+  - target parameter identifies the page builder function.
+  - port defines web server port for local UI runtime.
+
+## DB Scripts
+
+### File: scripts/db/create_users_db.py
+- Responsibility: database bootstrap script.
+- Applied logic:
+  - Create usuarios table if missing.
+  - Insert sample user.
+  - Commit and close connection.
+- Library specifics:
+  - cursor.executescript executes a multi-statement SQL script.
+
+### File: scripts/db/insert_user.py
+
+#### insert_user(nome: str, email: str, senha: str)
+- Responsibility: insert one user into usuarios table.
+- Applied logic:
+  - Execute parameterized INSERT.
+  - Commit and close connection.
+- Library specifics:
+  - SQLite placeholders avoid direct SQL string interpolation risks.
+
+## Current Technical Notes
+
+- In src/app/api/routes/auth_login.py, import path still references connector.conn_db.
+- In current tree, connection helper file is in src/app/core/db/conn_db.py.
+- This document describes current behavior; import path normalization can be done in a dedicated refactor task.
