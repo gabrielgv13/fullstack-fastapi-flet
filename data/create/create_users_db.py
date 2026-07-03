@@ -9,7 +9,7 @@ cursor.executescript('''
         nome TEXT NOT NULL,
         email TEXT NOT NULL,
         senha TEXT NOT NULL --hashed password
-    )
+    );
     
     INSERT INTO usuarios (nome, email, senha) VALUES
         ('Alice', 'alice@gmail.com', '123');

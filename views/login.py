@@ -22,7 +22,7 @@ def main(page: ft.Page):
                         controls = [
                         input_email := ft.TextField(value="", text_align=ft.TextAlign.LEFT, width=200),
                         input_password := ft.TextField(value="", text_align=ft.TextAlign.LEFT, width=200),
-                        send_all := ft.Button( 
+                        send_all := ft.ElevatedButton(
                             "Submit",
                             on_click=lambda e: print(f"Email: {input_email.value}, Password: {input_password.value}"),
                             width=200
@@ -34,4 +34,4 @@ def main(page: ft.Page):
         ),
     )
 
-ft.run(main)
+ft.app(target=main, port=8550)
