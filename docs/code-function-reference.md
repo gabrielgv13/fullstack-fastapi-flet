@@ -4,7 +4,7 @@ This document describes the main functions, the logic they apply, and the specif
 
 ## API Layer
 
-### File: src/app/api/routes/auth_login.py
+### File: src/app/api.py
 
 #### app = FastAPI(title="Authentication API")
 - Responsibility: creates the API application object and route registry.
@@ -35,7 +35,7 @@ This document describes the main functions, the logic they apply, and the specif
 
 ## Database Core
 
-### File: src/app/core/db/conn_db.py
+### File: src/app/db.py
 
 #### get_db()
 - Responsibility: provide configured SQLite connection.
@@ -48,7 +48,7 @@ This document describes the main functions, the logic they apply, and the specif
 
 ## UI Layer
 
-### File: src/app/ui/login.py
+### File: src/app/ui_login.py
 
 #### main(page: ft.Page)
 - Responsibility: build and render login screen.
@@ -66,6 +66,18 @@ This document describes the main functions, the logic they apply, and the specif
 - Library specifics:
   - target parameter identifies the page builder function.
   - port defines web server port for local UI runtime.
+
+### File: src/app/ui_docs.py
+
+#### montar_pagina_docs(page: ft.Page)
+- Responsibility: build and render a documentation viewer with file selection.
+- Applied logic:
+  - Enumerate README.md and markdown files in docs/.
+  - Select a file from dropdown.
+  - Render content as Markdown in the interface.
+- Library specifics:
+  - Markdown control renders markdown syntax as formatted content.
+  - Dropdown on_change updates rendered content.
 
 ## DB Scripts
 
@@ -90,6 +102,4 @@ This document describes the main functions, the logic they apply, and the specif
 
 ## Current Technical Notes
 
-- In src/app/api/routes/auth_login.py, import path still references connector.conn_db.
-- In current tree, connection helper file is in src/app/core/db/conn_db.py.
-- This document describes current behavior; import path normalization can be done in a dedicated refactor task.
+- The project now uses a simplified layout with `api.py`, `db.py`, `ui_login.py`, `ui_docs.py`, and `main.py` under `src/app`.

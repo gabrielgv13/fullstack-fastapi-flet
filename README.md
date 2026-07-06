@@ -12,14 +12,11 @@ Educational full-stack project using:
 .
 ├── src/
 │   └── app/
-│       ├── api/
-│       │   └── routes/
-│       │       └── auth_login.py
-│       ├── core/
-│       │   └── db/
-│       │       └── conn_db.py
-│       └── ui/
-│           └── login.py
+│       ├── api.py
+│       ├── db.py
+│       ├── main.py
+│       ├── ui_login.py
+│       └── ui_docs.py
 ├── scripts/
 │   └── db/
 │       ├── create_users_db.py
@@ -54,23 +51,24 @@ python scripts/db/insert_user.py
 
 ## Run
 
-Start the backend (terminal 1):
+Start API + frontend in a single server:
 
 ```bash
-python -m fastapi_cli run src/app/api/routes/auth_login.py --host 0.0.0.0 --port 8000
-```
-
-Start the frontend (terminal 2):
-
-```bash
-flet run src/app/ui/login.py
+python -m fastapi_cli run src/app/main.py --host 0.0.0.0 --port 8550
 ```
 
 Current ports:
 
-- Backend API: http://localhost:8000
-- API docs: http://localhost:8000/docs
-- Flet frontend: http://localhost:8550
+- API + Flet frontend: http://localhost:8550
+- API docs: http://localhost:8550/docs
+
+Expected behavior:
+
+- Opening `http://localhost:8550/` returns a JSON index with available paths.
+- Login UI is available at `http://localhost:8550/ui/login`.
+- Documentation UI is available at `http://localhost:8550/ui/docs`.
+- API testing UI is available at `http://localhost:8550/docs`.
+- Health check endpoint: `http://localhost:8550/health`.
 
 ## API Endpoints
 
@@ -80,6 +78,10 @@ Current ports:
 
 - GET /users/{user_email}
    - Returns user by email
+
+- POST /signup
+   - Body or query params: nome, email, senha
+   - Creates a new user
 
 ## Database
 
